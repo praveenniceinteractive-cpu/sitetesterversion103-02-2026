@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Responsive Snapshots</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .snapshots-summary-card {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .snapshot-grid {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .resolution-section {
+            flex: 1;
+        }
+
+        .resolution-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .resolution-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .snapshot-card {
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .snapshot-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .snapshot-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .repeat-audit-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 105px;
+            height: 20px;
+            white-space: nowrap;
+            transition: opacity 0.2s;
+        }
+
+        .repeat-audit-btn:hover {
+            opacity: 0.8;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: #9CA3AF;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .capture-status-badge {
+            color: #10B981;
+            font-weight: 600;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .tab {
+            padding: 1rem 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab.active {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            z-index: 1;
+        }
+
+        .browser-row {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard"  class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header -->
+                        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header" style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumbs">
+                <a href="/platform/dashboard" class="breadcrumb-link">Responsive Audit</a> <span class="separator">></span>
+                <a href="/results/static/{{ session_id }}" class="breadcrumb-link">View Report</a> <span
+                    class="separator">></span>
+                <span class="current">{{ target_url }}</span>
+            </div>
+
+            <div class="page-header" style="margin-bottom: 2rem;">
+                <div class="page-title">
+                    <h1>Responsive Snapshots</h1>
+                    <div class="page-subtitle">Visual snapshots captured for the selected URL across browsers and screen
+                        resolutions.</div>
+                </div>
+                <a href="/platform/device-lab" class="repeat-audit-btn" style="text-decoration: none;">
+                    <img src="/static/svg/repeat-icon.svg" alt="" width="16" height="16">
+                    <span>Repeat Audit</span>
+                </a>
+            </div>
+
+            <div class="snapshots-summary-card">
+                <div class="summary-item">
+                    <span class="summary-label">URL Under Review</span>
+                    <span class="summary-value">{{ target_url }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Resolutions</span>
+                    <span class="summary-value">{{ results|map(attribute='resolution')|join(', ') }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Capture Status</span>
+                    <span class="summary-value capture-status-badge">{{ session.status|capitalize }}</span>
+                </div>
+            </div>
+
+            <div class="browser-row">
+                <div class="tabs-container">
+                    {% for browser in session.browsers %}
+                    <a href="/results/static/{{ session_id }}/snapshots?url={{ target_url|urlencode }}&browser={{ browser|urlencode }}"
+                        class="tab {{ 'active' if browser == current_browser else '' }}" style="text-decoration: none;">
+                        {{ browser|capitalize }}
+                    </a>
+                    {% endfor %}
+                </div>
+                <div class="nav-links" style="margin-left: auto;">
+                    {% if prev_url %}
+                    <a href="/results/static/{{ session_id }}/snapshots?url={{ prev_url|urlencode }}&browser={{ current_browser|urlencode }}"
+                        class="nav-link">
+                        <img src="/static/svg/nav-arrow-left.svg" width="20" height="20">
+                        <span>Previous URL</span>
+                    </a>
+                    {% endif %}
+                    {% if next_url %}
+                    <a href="/results/static/{{ session_id }}/snapshots?url={{ next_url|urlencode }}&browser={{ current_browser|urlencode }}"
+                        class="nav-link" style="margin-left: 1.5rem;">
+                        <span>Next URL</span>
+                        <img src="/static/svg/nav-arrow-right.svg" width="20" height="20">
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="snapshot-grid">
+                {% for result in results %}
+                <div class="resolution-section">
+                    <div class="resolution-header">
+                        <span class="resolution-title">Resolution: {{ result.resolution }}</span>
+                        <a href="{{ result.screenshot_path }}" target="_blank">
+                            <img src="/static/svg/expand-icon.svg" width="18" height="18"
+                                style="opacity: 0.5; cursor: pointer;" title="Expand">
+                        </a>
+                    </div>
+                    <div class="snapshot-card" onclick="window.open('{{ result.screenshot_path }}', '_blank')">
+                        <img src="{{ result.screenshot_path }}" alt="Snapshot {{ result.resolution }}"
+                            class="snapshot-img">
+                    </div>
+                </div>
+                {% endfor %}
+                <!-- Empty space to match design if only one result -->
+                {% if results|length < 3 %} {% for i in range(3 - results|length) %} <div class="resolution-section">
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>
+
+

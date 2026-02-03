@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Results</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .stat-card h3 {
+            color: #64748B;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .stat-card.warning .value {
+            color: #EF4444;
+        }
+
+        .stat-card.success .value {
+            color: #10B981;
+        }
+
+        .results-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .result-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .url-link {
+            font-weight: 500;
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        .url-link:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.failed {
+            background: #FEF2F2;
+            color: #EF4444;
+        }
+
+        .badge.clean {
+            background: #ECFDF5;
+            color: #10B981;
+        }
+
+        .snippet-box {
+            background: #F8FAFC;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.875rem;
+            color: #475569;
+            margin-top: 0.5rem;
+            border-left: 3px solid #EF4444;
+        }
+
+        .empty-state {
+            padding: 4rem;
+            text-align: center;
+            color: #64748B;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item active">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="search-bar"></div>
+            <a href="/logout" class="logout-btn-header"
+                style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+                <span>Logout</span>
+            </a>
+        </header>
+
+        <div class="content-area">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Results for {{ session.name }}</h1>
+                    <div class="page-subtitle">{{ session.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Pages</h3>
+                    <div class="value">{{ stats.total }}</div>
+                </div>
+                <div class="stat-card warning">
+                    <h3>Lorem Found</h3>
+                    <div class="value">{{ stats.found }}</div>
+                </div>
+                <div class="stat-card success">
+                    <h3>Clean Pages</h3>
+                    <div class="value">{{ stats.clean }}</div>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; color: #1E293B;">Detailed Findings
+            </h2>
+
+            <div class="results-list">
+                {% if results %}
+                {% for result in results %}
+                {% if result.has_lorem %}
+                <div class="result-item">
+                    <div class="result-header">
+                        <a href="{{ result.url }}" target="_blank" class="url-link">{{ result.url }}</a>
+                        <span class="badge failed">FOUND</span>
+                    </div>
+                    <div class="snippet-box">
+                        {{ result.snippet }}
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                {% if stats.found == 0 %}
+                <div class="empty-state">
+                    <img src="/static/svg/check-circle.svg" width="48" style="opacity: 0.2; margin-bottom: 1rem;">
+                    <p>Great job! No Lorem Ipsum placeholder content detected.</p>
+                </div>
+                {% endif %}
+
+                {% for result in results %}
+                {% if not result.has_lorem %}
+                <div class="result-item" style="opacity: 0.7;">
+                    <div class="result-header">
+                        <a href="{{ result.url }}" target="_blank" class="url-link" style="color: #64748B;">{{
+                            result.url }}</a>
+                        <span class="badge clean">CLEAN</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% else %}
+                <div class="empty-state">No pages were scanned. Check if the URL is accessible.</div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Preserve scroll position
+        document.addEventListener("DOMContentLoaded", function (event) {
+            var scrollpos = sessionStorage.getItem('lorem_scrollpos');
+            if (scrollpos) window.scrollTo(0, scrollpos);
+        });
+
+        window.onbeforeunload = function (e) {
+            sessionStorage.setItem('lorem_scrollpos', window.scrollY);
+        };
+
+        {% if session.status == 'running' %}
+        // Auto-refresh while audit is running
+        setInterval(() => {
+            window.location.reload();
+        }, 3000); // 3 seconds
+        {% endif %}
+    </script>
+</body>
+
+</html>

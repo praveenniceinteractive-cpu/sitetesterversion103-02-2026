@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Lorem Ipsum Checker</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item active">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <a href="/logout" class="logout-btn-header"
+                style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+                <span>Logout</span>
+            </a>
+        </header>
+
+        <div class="content-area">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Lorem Ipsum Content Checker</h1>
+                    <div class="page-subtitle">Automatically detect placeholder content on staging sites.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <form id="lorem-audit-form">
+                    <div class="lorem-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <!-- Left Column -->
+                        <div class="column">
+                            <div class="form-group">
+                                <label class="form-label">Project Name</label>
+                                <input type="text" class="form-input" name="session_name" placeholder="Staging Audit 1"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="column">
+                            <div class="form-group">
+                                <label class="form-label">Staging URL</label>
+                                <input type="url" class="form-input" name="url"
+                                    placeholder="https://staging.example.com" required>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="form-hint" style="margin-top:0.5rem; color:#64748B; font-size:0.875rem;">
+                        We will crawl all internal pages starting from this URL.
+                    </p>
+
+                    <div class="form-actions">
+                        <button class="btn btn-ghost reset-btn" type="button"
+                            onclick="document.querySelector('form').reset()">Reset</button>
+                        <button type="submit" class="btn btn-primary">Start Audit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        document.getElementById('lorem-audit-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const btn = e.target.querySelector('button');
+
+            try {
+                btn.disabled = true;
+                btn.textContent = "Starting...";
+
+                const resp = await fetch('/api/lorem/start', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await resp.json();
+
+                if (data.error) {
+                    alert(data.error);
+                    btn.disabled = false;
+                    btn.textContent = "Start Audit";
+                    return;
+                }
+
+                // Direct redirect to results page
+                window.location.href = `/results/lorem/${data.session}`;
+
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred");
+                btn.disabled = false;
+                btn.textContent = "Start Audit";
+            }
+        });
+    </script>
+</body>
+
+</html>

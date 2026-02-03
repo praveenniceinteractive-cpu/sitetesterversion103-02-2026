@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Accessibility Details</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--text-primary);
+        }
+
+        .breadcrumb .current {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Header Actions */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .report-title-group h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .report-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Metrics Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Issue Cards */
+        .issues-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .issue-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .issue-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .issue-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .icon-serious {
+            background: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+
+        .icon-moderate {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3B82F6;
+        }
+
+        .issue-title-group h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 0.25rem 0;
+        }
+
+        .issue-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .issue-rule-id {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .affected-section {
+            margin-top: 1.5rem;
+        }
+
+        .affected-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .affected-element {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #94A3B8;
+            word-break: break-all;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard"  class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item active">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+                        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header" style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumb">
+                <a href="/platform/accessibility">Accessibility Audit</a>
+                <span style="margin: 0 0.5rem; opacity: 0.5;">&gt;</span>
+                <a href="/results/accessibility/{{ session.session_id }}">View Report</a>
+                <span style="margin: 0 0.5rem; opacity: 0.5;">&gt;</span>
+                <span class="current">{{ result.url }}</span>
+            </div>
+
+            <div class="report-header">
+                <div class="report-title-group">
+                    <h1>URL Accessibility Details</h1>
+                    <div class="report-subtitle">Detailed accessibility issues detected on this page with remediation
+                        guidance.</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary">
+                        <img src="/static/svg/export.svg" alt="" width="16" height="16">
+                        Export Results as CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Issues</div>
+                    <div class="metric-value">{{ result.violations_count }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Critical Issues</div>
+                    <div class="metric-value" style="color: #EF4444;">{{ result.critical_count }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Serious Issues</div>
+                    <div class="metric-value" style="color: #F59E0B;">{{ result.serious_count }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Moderate Issues</div>
+                    <div class="metric-value" style="color: #3B82F6;">{{ result.moderate_count }}</div>
+                </div>
+            </div>
+
+            <div class="results-header" style="margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 600;">Page Accessibility Summary</h2>
+            </div>
+
+            <div class="issues-container">
+                {% if violations %}
+                {% for violation in violations %}
+                <div class="issue-card">
+                    <div class="issue-rule-id">{{ violation.id }}</div>
+                    <div class="issue-header">
+                        <div class="issue-icon icon-{{ violation.impact }}">
+                            {% if violation.impact == 'critical' %}
+                            <img src="/static/svg/close-red.svg" alt="" width="20" height="20">
+                            {% else %}
+                            <img src="/static/svg/restart.svg" alt="" width="20" height="20"
+                                style="filter: brightness(0) saturate(100%) {{ 'invert(52%) sepia(34%) saturate(4156%) hue-rotate(3deg) brightness(101%) contrast(94%)' if violation.impact == 'serious' else 'invert(47%) sepia(85%) saturate(1478%) hue-rotate(198deg) brightness(100%) contrast(96%)' }};">
+                            {% endif %}
+                        </div>
+                        <div class="issue-title-group">
+                            <h3>{{ violation.help }}</h3>
+                            <p class="issue-desc">{{ violation.description }}</p>
+                        </div>
+                    </div>
+
+                    {% if violation.nodes %}
+                    <div class="affected-section">
+                        <div class="affected-label">Affected element:</div>
+                        <div class="affected-element">
+                            {{ violation.nodes[0].html }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="issue-card" style="text-align: center; color: var(--text-secondary);">
+                    No violations found on this page.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>
+
+

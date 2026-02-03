@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Video Audit Report</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .report-summary-card {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .video-card {
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .video-player {
+            width: 100%;
+            display: block;
+            background: #000;
+            aspect-ratio: 16/9;
+        }
+
+        .video-info {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .video-url {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            word-break: break-all;
+        }
+
+        .video-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" width="24" height="24">
+            <span>Site Tester</span>
+        </div>
+        <div class="sidebar-divider"></div>
+        <a href="/platform/dashboard" class="nav-item"><span>Dashboard</span></a>
+        <a href="/platform/history" class="nav-item"><span>Audit History</span></a>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="page-title">
+                <h1>Video Audit Report</h1>
+                <div class="page-subtitle">Interactive video recordings captured during the dynamic session.</div>
+            </div>
+
+            <div class="report-summary-card">
+                <div class="summary-item">
+                    <span class="summary-label">Project Name</span>
+                    <span class="summary-value">{{ session.name }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Created</span>
+                    <span class="summary-value">{{ session.created_at.strftime('%d/%m/%Y') }}</span>
+                </div>
+                <div class="status-badge">{{ session.status|capitalize }}</div>
+            </div>
+
+            <div class="video-grid">
+                {% for r in results %}
+                <div class="video-card">
+                    <video class="video-player" controls>
+                        <source src="/videos/{{ session.session_id }}/{{ r.browser }}/{{ r.filename }}"
+                            type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-info">
+                        <div class="video-url">{{ r.url }}</div>
+                        <div class="video-meta">{{ r.browser }} | {{ r.resolution }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

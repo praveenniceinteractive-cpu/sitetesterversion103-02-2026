@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Keyword Rank Check</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header"
+                style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+                <span>Logout</span>
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Keyword Rank Check</h1>
+                    <div class="page-subtitle">Track keyword rankings across search engines.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="empty-state">
+                    <svg class="empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">Coming Soon</h3>
+                    <p>This tool is currently under development. Check back later!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>

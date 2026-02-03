@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - XML Sitemap Report</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb span.active {
+            color: var(--text-primary);
+        }
+
+        .report-header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .summary-status-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .text-success {
+            color: #10B981;
+        }
+
+        .text-danger {
+            color: #EF4444;
+        }
+
+        .text-warning {
+            color: #F59E0B;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            min-height: 250px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        /* Tree View */
+        .tree-container {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .tree-node {
+            margin-top: 0.5rem;
+        }
+
+        .tree-root {
+            color: #10B981;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tree-branch {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        .tree-branch::before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: -0.5rem;
+            bottom: 0.5rem;
+            width: 1px;
+            background: var(--border-color);
+        }
+
+        .tree-branch::after {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0.5rem;
+            width: 0.75rem;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .badge-nested {
+            background-color: rgba(79, 124, 255, 0.1);
+            color: var(--primary-blue);
+            font-size: 0.7rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+            text-transform: lowercase;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        /* Empty State Table */
+        .data-table-container {
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th {
+            padding: 0.75rem 1rem;
+            background-color: rgba(255, 255, 255, 0.02);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Issues Found Bar */
+        .issues-bar {
+            background-color: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .issues-icon {
+            color: #F59E0B;
+            font-size: 1.25rem;
+        }
+
+        .issues-content {
+            flex: 1;
+        }
+
+        .issues-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .issues-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            list-style-type: none;
+        }
+
+        .issues-list li::before {
+            content: "•";
+            color: var(--text-secondary);
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .btn-repeat {
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .btn-csv {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!-- ... sidebar content remains identical ... -->
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item active">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header" style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumb">
+                <span>XML Sitemap Scanner</span>
+                <img src="/static/svg/nav-arrow-right.svg" alt="" width="12" height="12" style="opacity: 0.5;">
+                <span class="active">View Report</span>
+            </div>
+
+            {% set first_result = results[0] if results else None %}
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>{{ session.project_name }} Report - {{ first_result.url if first_result else 'No Data' }}</h1>
+                    <div class="page-subtitle">Validate structure, verify robots.txt integration, and check
+                        reachability.</div>
+                </div>
+                <div class="report-header-actions">
+                    <button class="btn-repeat" onclick="window.location.href='/scan/xml-sitemaps'">
+                        <img src="/static/svg/repeat-icon.svg" alt="" width="16" height="16">
+                        Repeat Audit
+                    </button>
+                    <a href="/api/export/sitemap/{{ first_result.session_id }}" class="btn-csv">
+                        <img src="/static/svg/repeat-icon.svg" alt="" width="20" height="20">
+                        Export Results as CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Summary Dashboard -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="summary-label">Sitemap Score</span>
+                    <span
+                        class="summary-value {{ 'text-success' if first_result and first_result.score >= 80 else 'text-warning' if first_result and first_result.score >= 50 else 'text-danger' }}">
+                        {{ first_result.score if first_result else 0 }}<span
+                            style="font-size: 1rem; opacity: 0.7;">/100</span>
+                    </span>
+                    <span class="summary-status-text" style="opacity: 0.6;">Overall sitemap score</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Total URLs</span>
+                    <span class="summary-value">{{ first_result.url_count if first_result else 0 }}</span>
+                    <span class="summary-status-text" style="opacity: 0.6;">URLs detected in sitemap</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Robots.txt Declaration</span>
+                    <span
+                        class="summary-value {{ 'text-success' if first_result and first_result.robots_status == 'found' else 'text-danger' }}">
+                        {{ first_result.robots_status|title or 'Missing' }}
+                    </span>
+                    <span class="summary-status-text" style="opacity: 0.6;">Discovery status</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Load Time</span>
+                    <span class="summary-value">{{ first_result.load_time_ms|round(0) if first_result else 0 }}ms</span>
+                    <span class="summary-status-text" style="opacity: 0.6;">Target: < 1000ms</span>
+                </div>
+            </div>
+
+            <div class="section-grid">
+                <div class="section-card">
+                    <div class="section-title">Sitemap Structure</div>
+                    <div class="tree-container">
+                        {% if first_result and first_result.reachability_sample %}
+                        {% set tree = first_result.reachability_sample|from_json %}
+                        <div class="tree-node">
+                            <div class="tree-root">Root: <span style="font-weight: 400; color: #d1d1d1;">{{
+                                    first_result.url }}</span></div>
+                            {% for url, status in tree.items() %}
+                            <div class="tree-branch">
+                                <span
+                                    class="badge-nested {{ 'badge-success' if status == 200 or status == 'sitemap' else 'badge-danger' if status != 'sitemap' else '' }}">{{
+                                    status }}</span>
+                                <span>{{ url }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="empty-state">No reachability data detected.</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="section-title">Full Metadata</div>
+                    <div class="data-table-container" style="min-height: 200px; display: flex; flex-direction: column;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 70%;">Sample URL</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if first_result and first_result.reachability_sample %}
+                                {% set sample = first_result.reachability_sample|from_json %}
+                                {% for url, status in sample.items() %}
+                                <tr>
+                                    <td>{{ url }}</td>
+                                    <td
+                                        class="{{ 'text-success' if status == 200 or status == 'sitemap' else 'text-danger' }}">
+                                        {{ status }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="2" class="empty-state">No reachability metadata available.</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issues Found -->
+            <div class="issues-bar">
+                <div class="issues-icon">
+                    <img src="/static/svg/issues_found.svg" alt="" width="20" height="20">
+                </div>
+                <div class="issues-content">
+                    <span class="issues-title">Issues & Discovery</span>
+                    <ul class="issues-list">
+                        {% set errors = first_result.errors|from_json if first_result and first_result.errors else [] %}
+                        {% set warnings = first_result.warnings|from_json if first_result and first_result.warnings else
+                        [] %}
+                        {% if errors or warnings %}
+                        {% for issue in errors %}
+                        <li class="text-danger">{{ issue }}</li>
+                        {% endfor %}
+                        {% for issue in warnings %}
+                        <li class="text-warning">{{ issue }}</li>
+                        {% endfor %}
+                        {% else %}
+                        <li>No critical issues found.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>

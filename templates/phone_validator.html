@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - CTA Audit</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .phone-audit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item active">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header" style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>CTA Audit</h1>
+                    <div class="page-subtitle">Automatically discover and validate phone numbers and tel: tags across
+                        your website.</div>
+                </div>
+                <button class="view-history-btn" data-type="phone">
+                    <img src="/static/svg/view-history.svg" alt="" width="20" height="20">
+                    <span class="view-history-text">View History</span>
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">Enter Project Name<span class="required">*</span></label>
+                    <input type="text" class="form-input" name="session_name" placeholder="Select">
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label class="form-label">Enter URLs (one per line or upload file)</label>
+                    <div class="phone-audit-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="column">
+                            <div class="upload-area" id="drop-zone" style="height: 180px;">
+                                <img src="/static/svg/browser.svg" alt="" width="24" height="24">
+                                <div class="upload-text">Browse or Drag & Drop .txt file here</div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <textarea class="form-textarea" name="manual_urls" style="height: 180px;"
+                                placeholder="https://example.com&#10;https://example123.com"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-ghost reset-btn">Reset</button>
+                    <button class="btn btn-primary start-audit-btn">Start Audit</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Audit Progress Modal (Simplified for demo) -->
+    <div class="modal-overlay" id="audit-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>CTA Audit in Progress</h3>
+                <p class="modal-subtitle">Analyzing page content for phone number accuracy...</p>
+                <div class="modal-close">&times;</div>
+            </div>
+            <div class="audit-progress-container"
+                style="display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                <div class="audit-progress-bar" style="position: absolute; left: 0; height: 100%;"></div>
+                <span class="audit-progress-text" style="position: relative; z-index: 1;">0%</span>
+            </div>
+            <button class="stop-session-btn">Stop Audit</button>
+            <a href="phone_report.html" class="view-report-btn" style="display: none;">View Audit Report</a>
+        </div>
+
+        <!-- Custom Confirmation Modal -->
+        <div id="confirm-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content" style="max-width: 400px;">
+                <div class="modal-header">
+                    <h3 id="confirm-title">Are you sure?</h3>
+                    <p id="confirm-message" class="modal-subtitle" style="margin-bottom: 2rem;">This action cannot be
+                        undone.</p>
+                </div>
+                <div class="modal-footer" style="display: flex; gap: 1rem; justify-content: center;">
+                    <button id="confirm-cancel" class="btn btn-ghost" style="flex: 1;">Cancel</button>
+                    <button id="confirm-proceed" class="btn btn-primary"
+                        style="flex: 1; background-color: var(--primary-blue);">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>

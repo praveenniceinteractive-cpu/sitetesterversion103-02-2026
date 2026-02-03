@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Speed Test Report</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-csv {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb .current {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Header Actions */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .report-title-group h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .report-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Metrics Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .metric-value.score-avg {
+            color: #FBBF24;
+            /* Warning/Yellow */
+        }
+
+        .metric-value.time-avg {
+            color: #10B981;
+            /* Success/Green */
+        }
+
+        .health-stats {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            align-items: baseline;
+        }
+
+        .health-good {
+            color: #10B981;
+        }
+
+        .health-fair {
+            color: #FBBF24;
+        }
+
+        .health-poor {
+            color: #EF4444;
+        }
+
+        /* Table Section */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .report-table-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .perf-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .perf-table th {
+            background-color: rgba(255, 255, 255, 0.03);
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .perf-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .perf-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .perf-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Score Bar */
+        .score-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 140px;
+        }
+
+        .score-bar-bg {
+            flex: 1;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .score-val {
+            min-width: 24px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .score-good .score-bar-fill {
+            background-color: #10B981;
+        }
+
+        .score-good .score-val {
+            color: #10B981;
+        }
+
+        .score-fair .score-bar-fill {
+            background-color: #FBBF24;
+        }
+
+        .score-fair .score-val {
+            color: #FBBF24;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .font-mono {
+            font-family: monospace;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item active">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header" style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumb">
+                <a href="/platform/performance">Speed Test Audit</a>
+                <span style="margin: 0 8px;">&gt;</span>
+                <span class="current">View Report</span>
+            </div>
+
+            <div class="report-header">
+                <div class="report-title-group">
+                    <h1>Project 1 Report</h1>
+                    <div class="report-subtitle">Analyze page load metrics (TTFB, LCP, FCP) and Core Web Vitals.</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" style="display: flex; align-items: center; gap: 8px;">
+                        <img src="/static/svg/repeat.svg" alt="" width="16" height="16"
+                            onerror="this.style.display='none'">
+                        Repeat Audit
+                    </button>
+                    <a href="/api/export/performance/{{ session_id }}" class="btn-csv">
+                        <img src="/static/svg/export.svg" alt="" width="16" height="16"
+                            onerror="this.style.display='none'">
+                        Export Results as CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            {% set total = results|length %}
+            {% set avg_score = (results|sum(attribute='score') / total)|round if total > 0 else 0 %}
+            {% set avg_load = (results|sum(attribute='page_load') / total / 1000)|round(2) if total > 0 else 0 %}
+            {% set good = results|selectattr('score', 'ge', 90)|list|length %}
+            {% set fair = results|selectattr('score', 'ge', 50)|selectattr('score', 'lt',
+            90)|list|length %}
+            {% set poor = results|selectattr('score', 'lt', 50)|list|length %}
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Pages</div>
+                    <div class="metric-value">{{ total }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Average Score</div>
+                    <div class="metric-value score-avg">{{ avg_score }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Average Load Time</div>
+                    <div class="metric-value time-avg">{{ avg_load }}s</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Health</div>
+                    <div class="health-stats">
+                        <span class="health-good">{{ good }} Good</span>
+                        <span class="health-fair">{{ fair }} Fair</span>
+                        <span class="health-poor">{{ poor }} Poor</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="section-title">Page-Level Speed Test Metrics</div>
+            <div class="report-table-container">
+                <table class="perf-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">URL</th>
+                            <th style="width: 15%;">Environment</th>
+                            <th style="width: 20%;">Score</th>
+                            <th style="width: 10%;">TTFB</th>
+                            <th style="width: 10%;">FCP</th>
+                            <th style="width: 10%; text-align: right;">Load Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if results %}
+                        {% for result in results %}
+                        <tr>
+                            <td>{{ result.url }}</td>
+                            <td>{{ result.device_preset|capitalize }}</td>
+                            <td>
+                                <div
+                                    class="score-cell {{ 'score-good' if result.score >= 90 else 'score-fair' if result.score >= 50 else 'score-poor' }}">
+                                    <div class="score-bar-bg">
+                                        <div class="score-bar-fill" style="--w: {{ result.score }}%; width: var(--w);">
+                                        </div>
+                                    </div>
+                                    <span class="score-val">{{ result.score }}</span>
+                                </div>
+                            </td>
+                            <td>{{ result.ttfb }}ms</td>
+                            <td>{{ result.fcp }}ms</td>
+                            <td class="text-right">{{ (result.page_load / 1000)|round(2) }}s</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center;">No Speed Test results found for this session.
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>

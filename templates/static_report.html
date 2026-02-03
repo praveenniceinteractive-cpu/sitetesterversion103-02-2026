@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Responsive Audit Report</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        .report-summary-card {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .summary-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .report-section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab.active {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+        }
+
+        .report-table-card {
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 0;
+            /* Table fills to edges */
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .report-table th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .report-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .report-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-completed-text {
+            color: #10B981;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item active">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header"
+                style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumbs">
+                <a href="/platform/dashboard" class="breadcrumb-link">Responsive Audit</a> <span
+                    class="separator">></span>
+                <span class="current">Responsive Audit Report</span>
+            </div>
+
+            <div class="page-title" style="margin-bottom: 2rem;">
+                <h1>Responsive Audit Report</h1>
+                <div class="page-subtitle">Full-page screenshots captured for selected URLs across browsers and screen
+                    resolutions.</div>
+            </div>
+
+            {% set total_urls = results|map(attribute='url')|unique|list|length %}
+            {% set browsers = results|map(attribute='browser')|unique|list %}
+
+            <div class="report-summary-card">
+                <div class="summary-item">
+                    <span class="summary-label">Project Name</span>
+                    <span class="summary-value">{{ session.name }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Audit Date & Time</span>
+                    <span class="summary-value">{{ session.created_at.strftime('%d/%m/%Y, %I:%M %p') if
+                        session.created_at else 'N/A' }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total URLs Captured</span>
+                    <span class="summary-value">{{ total_urls }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Browsers Tested</span>
+                    <span class="summary-value">{{ browsers|join(', ')|capitalize }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Status</span>
+                    <span class="summary-value status-completed-text">{{ session.status|capitalize }}</span>
+                </div>
+            </div>
+
+            <h2 class="report-section-title">Browsers & Snapshots</h2>
+            <p class="report-section-subtitle">Screenshots listed below correspond to the selected browser.</p>
+
+            <div class="tabs-container">
+                {% for browser in browsers %}
+                <div class="tab {{ 'active' if loop.first else '' }}" onclick="filterByBrowser('{{ browser }}', this)">
+                    {{ browser|capitalize }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="report-table-card">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">URL</th>
+                            <th style="width: 40%;">Resolutions</th>
+                            <th style="width: 15%; text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody">
+                        {% if results %}
+                        {% set grouped = {} %}
+                        {% for r in results %}
+                        {% if r.browser not in grouped %}
+                        {% set _ = grouped.update({r.browser: {}}) %}
+                        {% endif %}
+                        {% if r.url not in grouped[r.browser] %}
+                        {% set _ = grouped[r.browser].update({r.url: []}) %}
+                        {% endif %}
+                        {% if r.resolution not in grouped[r.browser][r.url] %}
+                        {% set _ = grouped[r.browser][r.url].append(r.resolution) %}
+                        {% endif %}
+                        {% endfor %}
+
+                        {% for browser_name, urls in grouped.items() %}
+                        {% for url, resolutions in urls.items() %}
+                        <tr class="browser-row-item browser-{{ browser_name }}">
+                            <td>{{ url }}</td>
+                            <td>{{ resolutions|join(', ') }}</td>
+                            <td style="text-align: right;">
+                                <a href="/results/static/{{ session_id }}/snapshots?url={{ url|urlencode }}&browser={{ browser_name|urlencode }}"
+                                    class="icon-btn">
+                                    <img src="/static/svg/eye.svg" width="28" height="28" alt="View">
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center;">No Responsive Audit results found for this
+                                session.
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+
+                <script>
+                    function filterByBrowser(browser, el) {
+                        // Update tabs
+                        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                        el.classList.add('active');
+
+                        // Filter rows
+                        document.querySelectorAll('.browser-row-item').forEach(row => {
+                            if (row.classList.contains('browser-' + browser)) {
+                                row.style.display = 'table-row';
+                            } else {
+                                row.style.display = 'none';
+                            }
+                        });
+                    }
+                </script>
+
+                <div class="pagination-container" style="padding: 1.5rem;">
+                    <div class="pagination">
+                        <button class="page-btn prev">&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <span class="dots">...</span>
+                        <button class="page-btn">10</button>
+                        <button class="page-btn next">&gt;</button>
+                    </div>
+                    <div class="go-to-page">
+                        Go To Page: <input type="number" class="page-input" placeholder="e.g. 10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>

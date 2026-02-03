@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Tester - Meta Tags Report</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        .sidebar,
+        .nav-item {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+
+        code,
+        pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb span.active {
+            color: var(--text-primary);
+        }
+
+        .report-header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .summary-status-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .summary-note {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .text-success {
+            color: #10B981;
+        }
+
+        .text-danger {
+            color: #EF4444;
+        }
+
+        .text-warning {
+            color: #F59E0B;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        /* Previews Layout */
+        .previews-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .google-preview {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .google-search-result {
+            max-width: 600px;
+        }
+
+        .google-url {
+            color: #d1d1d1;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .google-title {
+            color: #8ab4f8;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .google-desc {
+            color: #bdc1c6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .social-preview-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .social-preview-img {
+            width: 100%;
+            aspect-ratio: 1.91 / 1;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .social-preview-content {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .social-preview-url {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-preview-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .social-preview-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Structured Data */
+        .structured-data-box {
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            color: #e6edf3;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Tables */
+        .data-table-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th {
+            padding: 1rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.02);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-repeat {
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .btn-csv {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .schema-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar (Same as other pages) -->
+    <aside class="sidebar">
+        <!-- ... sidebar content remains identical ... -->
+        <div class="brand">
+            <img src="/static/svg/sitetester-icon.svg" alt="Logo" class="brand-logo" width="24" height="24">
+            <span>Site Tester</span>
+            <img src="/static/svg/sitetesterright.svg" alt="Toggle Sidebar" id="sidebar-toggle" class="sidebar-toggle"
+                width="28" height="28">
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Platform</div>
+        <a href="/platform/profile" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF"
+                style="stroke: #9CA3AF !important;" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </a>
+        <a href="/platform/dashboard" class="nav-item">
+            <img src="/static/svg/dashboard-logo.svg" class="icon" alt="">
+            <span>Dashboard</span>
+        </a>
+        <a href="/platform/history" class="nav-item">
+            <img src="/static/svg/audit-history.svg" class="icon" alt="">
+            <span>Audit History</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Live Testing</div>
+        <a href="/platform/device-lab" class="nav-item">
+            <img src="/static/svg/device-lab.svg" class="icon" alt="">
+            <span>Device Lab</span>
+        </a>
+        <a href="/platform/static" class="nav-item">
+            <img src="/static/svg/static-audit.svg" class="icon" alt="">
+            <span>Responsive Audit</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Automated Tools</div>
+        <a href="/platform/performance" class="nav-item">
+            <img src="/static/svg/performance.svg" class="icon" alt="">
+            <span>Speed Test</span>
+        </a>
+        <a href="/platform/accessibility" class="nav-item">
+            <img src="/static/svg/accessibility.svg" class="icon" alt="">
+            <span>Accessibility</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section-title">Utilities</div>
+        <a href="/phone-audit" class="nav-item">
+            <img src="/static/svg/phone-validator.svg" class="icon" alt="">
+            <span>CTA Audit</span>
+        </a>
+        <a href="/h1-audit" class="nav-item">
+            <img src="/static/svg/H1-tags.svg" class="icon" alt="">
+            <span>H1 Tags</span>
+        </a>
+        <a href="/scan/meta-tags" class="nav-item active">
+            <img src="/static/svg/metatags.svg" class="icon" alt="">
+            <span>Meta Tags</span>
+        </a>
+        <a href="/scan/xml-sitemaps" class="nav-item">
+            <img src="/static/svg/sitemaps.svg" class="icon" alt="">
+            <span>XML Sitemaps</span>
+        </a>
+        <a href="/lorem-check" class="nav-item">
+            <img src="/static/svg/lorem.svg" class="icon" alt="">
+            <span>Lorem Check</span>
+        </a>
+        <div style="flex: 1;"></div>
+        <a href="/logout" class="nav-item">
+            <img src="/static/svg/logout.svg" class="icon" alt="">
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <img src="/static/svg/search-button.svg" class="search-icon" alt="">
+                <input type="text" class="search-input" placeholder="Search across site tester pro...">
+            </div>
+            <a href="/logout" class="logout-btn-header"
+                style="text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem;">
+
+                <img src="/static/svg/logout.svg" alt="Logout" width="20" height="20">
+
+                <span>Logout</span>
+
+            </a>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="breadcrumb">
+                <span>Meta Tags Scanner</span>
+                <img src="/static/svg/nav-arrow-right.svg" alt="" width="12" height="12" style="opacity: 0.5;">
+                <span class="active">View Report</span>
+            </div>
+
+            {% set urls = session.urls|from_json %}
+            {% set is_comparison = urls|length == 2 %}
+
+            <!-- Logic to find Live vs Staging results -->
+            {% if is_comparison %}
+            {% set live_url = urls[0] %}
+            {% set staging_url = urls[1] %}
+            {% set live_result = results|selectattr('url', 'eq', live_url)|first %}
+            {% set staging_result = results|selectattr('url', 'eq', staging_url)|first %}
+            {% else %}
+            {% set first_result = results[0] if results else None %}
+            {% endif %}
+
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>{{ session.project_name }} Report</h1>
+                    <div class="page-subtitle">
+                        {% if is_comparison %}
+                        Comparing Live vs Staging meta tags.
+                        {% else %}
+                        Live meta extraction, social preview validation, and canonical analysis.
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="report-header-actions">
+                    <button class="btn-repeat" onclick="window.location.href='/scan/meta-tags'">
+                        <img src="/static/svg/repeat-icon.svg" alt="" width="16" height="16">
+                        Repeat Audit
+                    </button>
+                    <a href="/api/export/meta-tags/{{ session_id }}" class="btn-csv">
+                        <img src="/static/svg/repeat-icon.svg" alt="" width="16" height="16">
+                        Export Results as CSV
+                    </a>
+                </div>
+            </div>
+
+            {% if is_comparison %}
+            <!-- COMPARISON VIEW -->
+
+            {% set live_og = live_result.og_tags|from_json if live_result and live_result.og_tags else {} %}
+            {% set staging_og = staging_result.og_tags|from_json if staging_result and staging_result.og_tags else {} %}
+
+            {% set live_title = live_result.title if live_result else 'N/A' %}
+            {% set staging_title = staging_result.title if staging_result else 'N/A' %}
+
+            {% set live_desc = live_result.description if live_result else 'N/A' %}
+            {% set staging_desc = staging_result.description if staging_result else 'N/A' %}
+
+
+
+            <style>
+                .comparison-match {
+                    background-color: rgba(16, 185, 129, 0.1) !important;
+                    border-left: 3px solid #10B981;
+                }
+
+                .comparison-mismatch {
+                    background-color: rgba(239, 68, 68, 0.1) !important;
+                    border-left: 3px solid #EF4444;
+                }
+
+                .comparison-row td {
+                    vertical-align: middle;
+                }
+            </style>
+
+            <div class="section-title">Enviroment Comparison</div>
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Element</th>
+                            <th style="width: 40%;">Live Site <br><span style="font-weight: 400; opacity: 0.7;">{{
+                                    live_url }}</span></th>
+                            <th style="width: 40%;">Staging Site <br><span style="font-weight: 400; opacity: 0.7;">{{
+                                    staging_url }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Title Comparison -->
+                        <tr
+                            class="comparison-row {{ 'comparison-match' if live_title == staging_title else 'comparison-mismatch' }}">
+                            <td style="font-weight: 600;">Meta Title</td>
+                            <td>{{ live_title }}</td>
+                            <td>
+                                {{ staging_title }}
+                                {% if live_title != staging_title %}
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8; font-weight: 500;">Does
+                                    not match Live</div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <!-- Description Comparison -->
+                        <tr
+                            class="comparison-row {{ 'comparison-match' if live_desc == staging_desc else 'comparison-mismatch' }}">
+                            <td style="font-weight: 600;">Meta Description</td>
+                            <td>{{ live_desc }}</td>
+                            <td>
+                                {{ staging_desc }}
+                                {% if live_desc != staging_desc %}
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8; font-weight: 500;">Does
+                                    not match Live</div>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Previews Side by Side -->
+            <div class="section-title">Social Preview Comparison</div>
+            <div class="previews-grid">
+                <!-- Live Preview -->
+                <div class="column">
+                    <div class="section-title"
+                        style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
+                        Live Site Preview
+                    </div>
+                    <div class="social-preview-card">
+                        {% if live_og.get('image') %}
+                        <img src="{{ live_og.get('image') }}" alt="Social Preview" class="social-preview-img">
+                        {% endif %}
+                        <div class="social-preview-content">
+                            <div class="social-preview-url">{{ live_result.url if live_result else '...' }}</div>
+                            <div class="social-preview-title">{{ live_og.get('title') or live_result.title or '...' }}
+                            </div>
+                            <div class="social-preview-desc">{{ live_og.get('description') or live_result.description or
+                                '...' }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staging Preview -->
+                <div class="column">
+                    <div class="section-title"
+                        style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
+                        Staging Site Preview
+                    </div>
+                    <div class="social-preview-card">
+                        {% if staging_og.get('image') %}
+                        <img src="{{ staging_og.get('image') }}" alt="Social Preview" class="social-preview-img">
+                        {% endif %}
+                        <div class="social-preview-content">
+                            <div class="social-preview-url">{{ staging_result.url if staging_result else '...' }}</div>
+                            <div class="social-preview-title">{{ staging_og.get('title') or staging_result.title or
+                                '...' }}</div>
+                            <div class="social-preview-desc">{{ staging_og.get('description') or
+                                staging_result.description or '...' }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% else %}
+            <!-- SINGLE RESULT / LEGACY VIEW -->
+
+            {% set first_result = results[0] if results else None %}
+            <!-- Summary Dashboard -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="summary-label">SEO Health Score</span>
+                    <span
+                        class="summary-value {{ 'text-success' if first_result and first_result.score >= 80 else 'text-warning' if first_result and first_result.score >= 50 else 'text-danger' }}">
+                        {{ first_result.score if first_result else 0 }}<span
+                            style="font-size: 1rem; opacity: 0.7;">/100</span>
+                    </span>
+                    <span class="summary-status-text" style="opacity: 0.6;">Overall meta tag quality</span>
+                </div>
+                <div class="summary-card">
+                    {% set t_len = first_result.title|length if first_result and first_result.title else 0 %}
+                    <span class="summary-label">Title Length</span>
+                    <span class="summary-value">{{ t_len }} <span
+                            style="font-size: 0.9rem; opacity: 0.7;">characters</span></span>
+                    <span class="summary-status-text {{ 'text-success' if 30 <= t_len <= 60 else 'text-danger' }}">
+                        {{ 'Optimal' if 30 <= t_len <=60 else 'Suboptimal' }} </span>
+                            <span class="summary-note">(Ideal: 30-60 chars)</span>
+                </div>
+                <div class="summary-card">
+                    {% set d_len = first_result.description|length if first_result and first_result.description else 0
+                    %}
+                    <span class="summary-label">Description Length</span>
+                    <span class="summary-value">{{ d_len }} <span
+                            style="font-size: 0.9rem; opacity: 0.7;">characters</span></span>
+                    <span class="summary-status-text {{ 'text-success' if 70 <= d_len <= 155 else 'text-danger' }}">
+                        {{ 'Optimal' if 70 <= d_len <=155 else 'Suboptimal' }} </span>
+                            <span class="summary-note">(Ideal: 70-155 chars)</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Canonical</span>
+                    <span
+                        class="summary-value {{ 'text-success' if first_result and first_result.canonical else 'text-danger' }}">
+                        {{ 'Valid' if first_result and first_result.canonical else 'Missing' }}
+                    </span>
+                    <span class="summary-status-text" style="opacity: 0.6;">Prevents duplicate content</span>
+                </div>
+            </div>
+
+            <!-- Results Table (Simplified fallback) -->
+            <div class="results-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td>{{ r.url }}</td>
+                            <td>{{ r.title }}</td>
+                            <td>{{ r.description }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% endif %}
+        </div>
+    </main>
+
+    <script src="/static/js/main.js?v=3.7"></script>
+</body>
+
+</html>
